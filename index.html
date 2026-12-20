@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Arab Cartoon - واجهة عربية لاكتشاف ومشاهدة الكرتون">
+  <title>Arab Cartoon | كرتون عربي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Arab Cartoon الصفحة الرئيسية">
+      <span class="brand-mark">AC</span>
+      <span><b>Arab Cartoon</b><small>عالم الكرتون بالعربية</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+    <nav id="nav">
+      <a href="#home">الرئيسية</a><a href="#library">المكتبة</a><a href="#about">عن الموقع</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">مرحباً بك في عالم المرح</span>
+        <h1>حكايات كرتونية<br><em>لكل العائلة</em></h1>
+        <p>اكتشف مكتبة كرتونية عربية سهلة الاستخدام. ابحث عن برامجك المفضلة وأضف روابط الفيديو التي تملك حق نشرها أو استخدامها.</p>
+        <a class="primary" href="#library">استكشف المكتبة <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="star s1">✦</div><div class="star s2">✧</div><div class="star s3">✦</div>
+        <div class="art-label">وقت المرح!</div>
+      </div>
+    </section>
+
+    <section class="library section" id="library">
+      <div class="section-heading">
+        <div><span class="eyebrow">مكتبتك</span><h2>اختر مغامرتك</h2></div>
+        <span class="count" id="count">6 برامج</span>
+      </div>
+      <div class="tools">
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن كرتون..." aria-label="ابحث عن كرتون"></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="الكل">الكل</button>
+          <button class="filter" data-category="مغامرات">مغامرات</button>
+          <button class="filter" data-category="كوميديا">كوميديا</button>
+          <button class="filter" data-category="تعليمي">تعليمي</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>لا توجد نتائج. جرّب كلمة بحث أخرى.</p>
+    </section>
+
+    <section class="notice section" id="about">
+      <div class="notice-icon">▶</div>
+      <div><h2>أضف حلقاتك بطريقة قانونية</h2>
+        <p>هذه نسخة أولية بواجهة جاهزة. لا تتضمن حلقات محمية بحقوق النشر. يمكنك إضافة روابط فيديو تملكها أو لديك إذن بعرضها داخل ملف <code>app.js</code>.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> Arab Cartoon</span><span>صُنع بحب لعشاق الكرتون</span></footer>
+  <dialog id="player">
+    <div class="dialog-head"><b id="playerTitle">مشاهدة</b><button id="closePlayer" aria-label="إغلاق">✕</button></div>
+    <div class="video-wrap" id="videoWrap"><p>لم تتم إضافة رابط فيديو لهذا البرنامج بعد.</p></div>
+    <p class="player-note">أضف رابط فيديو مصرحاً لك باستخدامه في ملف app.js.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

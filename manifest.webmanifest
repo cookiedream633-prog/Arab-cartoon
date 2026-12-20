@@ -1,0 +1,10 @@
+{
+  "name": "Arab Cartoon",
+  "short_name": "Arab Cartoon",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1424",
+  "theme_color": "#111827"
+}
