@@ -30,11 +30,27 @@ document.querySelector("#filters").addEventListener("click", e => {
 });
 search.addEventListener("input",render);
 const dialog=document.querySelector("#player"), wrap=document.querySelector("#videoWrap");
+function getVideoMarkup(video){
+  if(!video)return "<p>لم تتم إضافة رابط فيديو لهذا البرنامج بعد.</p>";
+  let youtubeId="";
+  try{
+    const url=new URL(video);
+    if(url.hostname==="youtu.be") youtubeId=url.pathname.slice(1);
+    if(url.hostname==="www.youtube.com" || url.hostname==="m.youtube.com" || url.hostname==="youtube.com"){
+      if(url.pathname.startsWith("/embed/")) youtubeId=url.pathname.split("/")[2];
+      else youtubeId=url.searchParams.get("v") || "";
+    }
+  }catch{}
+  if(youtubeId && /^[A-Za-z0-9_-]{6,}$/.test(youtubeId)){
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}" title="مشغل الفيديو" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  }
+  return `<video controls playsinline src="${video}"></video>`;
+}
 cards.addEventListener("click",e=>{
   const btn=e.target.closest("[data-index]");if(!btn)return;
   const c=cartoons[Number(btn.dataset.index)];
   document.querySelector("#playerTitle").textContent=c.title;
-  wrap.innerHTML=c.video ? `<video controls playsinline src="${c.video}"></video>` : "<p>لم تتم إضافة رابط فيديو لهذا البرنامج بعد.</p>";
+  wrap.innerHTML=getVideoMarkup(c.video);
   dialog.showModal();
 });
 document.querySelector("#closePlayer").addEventListener("click",()=>dialog.close());
