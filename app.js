@@ -1,5 +1,6 @@
 // أضف روابط الفيديو التي تملك حق استخدامها داخل الخاصية video.
 const cartoons = [
+  {title:"Allah Hu Allah Hu - Hasbi Rabbi",category:"إسلامي",description:"كرتون إسلامي للأطفال • بإذن من IslamicFairyland Production",emoji:"☪️",color:"linear-gradient(135deg,#72d6d0,#398c79)",video:"https://youtu.be/WLbs96B7rIc"},
   {title:"مغامرات الأصدقاء",category:"مغامرات",description:"رحلات واكتشافات ممتعة",emoji:"🧭",color:"linear-gradient(135deg,#ffb454,#e87979)",video:""},
   {title:"عالم الضحك",category:"كوميديا",description:"مواقف مرحة للعائلة",emoji:"😄",color:"linear-gradient(135deg,#f8cf70,#ed8caa)",video:""},
   {title:"المخترع الصغير",category:"تعليمي",description:"علوم وتجارب بطريقة مبسطة",emoji:"🔬",color:"linear-gradient(135deg,#72d6d0,#478cbd)",video:""},
